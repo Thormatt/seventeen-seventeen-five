@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Beal's equation A^17 + B^17 = C^5"
+  description: >-
+    A Lean 4 / Mathlib proof that a^17 + b^17 = c^5 has no solution in
+    integers with abc ≠ 0 and gcd(a, b, c) = 1, and so that positive
+    solutions of A^17 + B^17 = C^5 have a common divisor greater than 1 (the
+    formal-conjectures Beal statement at exponents (17, 17, 5)). The proof is
+    unconditional. It descends over Q(zeta_85) to curves Y^2 = X^5 + beta^2,
+    compares a local calculation at 5 with a global descent along 1 - rho,
+    and needs one class-group fact: no nontrivial 5-torsion ideal class of
+    Q(zeta_85) is inverted by the automorphism of exponent 16. That fact is
+    proved in Lean from h(Q(zeta_85)) = 6205 [O^x : W] (W the cyclotomic
+    units), itself proved from the zeta residue, Bernoulli numbers and the
+    regulator, and a fifth-power residue calculation showing 5 does not
+    divide the index.
+  authors:
+    - "Thor Matthiasson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thor Matthiasson"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11R18", "11R29", "11G30"]
+
+sources:
+  - title: "The generalized Fermat equation x^p + y^p = z^5 and relative class numbers"
+    authors:
+      - "Manvir Jaswal"
+    type: "paper"
+    location: "https://manvirjaswal.github.io/"
+    relationship: "background"
+    note: >-
+      Unrefereed preprint (29 October 2026). Proves x^p + y^p = z^5 for
+      primes p >= 13 with p ≢ 1 (mod 5) and 5 not dividing h^-(Q(zeta_5p)).
+      At p = 17, h^- = 6205 (Masley), so p = 17 is outside that theorem. This
+      formalization needs only the weaker condition stated above, which it
+      proves.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The strong Fermat-Catalan Equation"
+    authors:
+      - "Preda Mihăilescu"
+    id: "arXiv:2509.18275"
+    type: "paper"
+    location: "https://arxiv.org/abs/2509.18275"
+    relationship: "independently-proves"
+    note: >-
+      Unrefereed preprint (v1, 22 September 2025). Claims that x^p + y^p = z^q
+      has no coprime solutions for distinct odd primes p, q with p > 3, which
+      covers (17, 17, 5). Our proof is independent of its argument. We make
+      no claim about its correctness.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Inter-universal Teichmüller theory and explicit Diophantine results over the rational numbers. II"
+    authors:
+      - "Zhong-Peng Zhou"
+    id: "arXiv:2510.05448"
+    type: "paper"
+    location: "https://arxiv.org/abs/2510.05448"
+    relationship: "independently-proves"
+    note: >-
+      Unrefereed preprint. Claims explicit bounds for generalized Fermat
+      equations from inter-universal Teichmüller theory which, with finite
+      searches, would cover this signature. Our proof is independent of its
+      argument. We make no claim about its correctness.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized, unconditionally: both statements in Challenge.lean (the
+    formal-conjectures Beal statement at exponents (17, 17, 5), and the
+    integer form with arbitrary signs). No results from the literature are
+    assumed. The Beal conjecture itself and other exponent triples are not
+    claimed. Priority for (17, 17, 5) is open: two unrefereed preprints
+    (Mihăilescu, Zhou) claim broader results covering it.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.2 Astra"]
+      framework: "Claude Code and Codex CLI"
+      tool_setup: >-
+        Two coding agents working in one repository, each independently
+        reviewing the other's results, with Lean, Mathlib, PARI/GP and Python.
+        The human author directed the work and made the decisions.
+      cost:
+        wall_time: "about 9 days (2026-12-03 to 2026-12-11), reusing modules from the (11,11,5) proof"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple silicon), plus a Linux container rebuild"
+      prompting_notes: >-
+        The author set the goals and approved each decision. The two agents coordinated
+        through a shared task board in the repository and reviewed each other's results.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean proofs, certificates and numerical calculations were written by
+    AI agents (Claude Code and Codex) under the author's direction. Every
+    component was cross-checked by the other agent. Certificates are checked
+    by the Lean kernel, not trusted from the scripts that generated them.
+
+fidelity:
+  divergences: >-
+    None for the statement: it is the formal-conjectures definition with the
+    exponents fixed (see repro/StatementCheck.lean).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No human mathematical review yet. Two AI agents audited each other's
+    work. The 140-module closure was scanned for sorry, axioms and kernel
+    bypasses, built from a clean extract, and replayed module by module with
+    leanchecker. lake comparator (Lean kernel and nanoda) accepted Solution
+    against Challenge on macOS. On Linux, with the comparator sandbox
+    enabled, it accepted the same proof, and con-ron replayed the export.
+
+alignment:
+  namespace: "SeventeenSeventeenFive"
+  statements:
+    - source: "formal-conjectures BealConjecture.bealConjecture with (x, y, z) = (17, 17, 5)"
+      lean: "SeventeenSeventeenFive.beal"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        A ≠ 0, B ≠ 0, C ≠ 0 and A^17 + B^17 = C^5 imply
+        1 < Finset.gcd {A, B, C} id, over the natural numbers.
+    - source: "No primitive integer solutions of a^17 + b^17 = c^5"
+      lean: "SeventeenSeventeenFive.no_primitive_solution"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Integer form with arbitrary signs: abc ≠ 0 and gcd(gcd(a, b), c) = 1
+        imply a^17 + b^17 ≠ c^5.
+
+acknowledgements: >-
+  Mathlib and the Lean FRO tooling (leanchecker, lean4export, nanoda,
+  comparator). Masley's and Miller's class-number computations for
+  Q(zeta_85) were used as a cross-check, not in the proof.

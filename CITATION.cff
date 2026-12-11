@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Beal's equation A^17 + B^17 = C^5 in Lean"
+abstract: >-
+  An unconditional Lean 4 / Mathlib proof that a^17 + b^17 = c^5 has no
+  solution in integers with abc ≠ 0 and gcd(a, b, c) = 1, and so that
+  positive solutions of A^17 + B^17 = C^5 have a common divisor greater than
+  1 (the formal-conjectures Beal statement at exponents (17, 17, 5)). The
+  proof was written by AI coding agents (Claude Code and Codex) under the
+  author's direction and has had no human mathematical review. Two
+  unrefereed preprints (Mihăilescu, arXiv:2509.18275; Zhou, arXiv:2510.05448)
+  claim broader results covering this case; this proof is independent of
+  their arguments.
+authors:
+  - given-names: Thor
+    family-names: Matthiasson
+license: Apache-2.0
+repository-code: "https://github.com/Thormatt/seventeen-seventeen-five"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - generalized Fermat equation
+  - Beal conjecture
+version: "1.0.0"
