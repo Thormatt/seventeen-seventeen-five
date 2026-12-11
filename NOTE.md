@@ -56,17 +56,21 @@ root in the disk ([`SeventeenRamifiedParameter`](Proofs/Beal/SeventeenRamifiedPa
 On its residue disk the proof compares two integrals. For some m ≥ 1 it builds an integral
 combination Q of local point classes whose integrals, multiplied by 5ᵐ, agree with those of D. A
 finite calculation with signed evaluations modulo fifth powers shows that a projected descent
-character is nonzero on Q. Equality of the integrals makes D − 5ᵐQ torsion of order prime to 5, so
-Q can be corrected to an exact 5ᵐ-division point of D with the same nonzero character.
+character is nonzero on Q. Equality of the integrals makes D − 5ᵐQ a class of finite order. Since
+multiplication by 5 is injective on the relevant local group, that order is prime to 5. So Q can be
+corrected by torsion to an exact 5ᵐ-division point of D with the same nonzero character.
 ([`SeventeenDivision`](Proofs/Beal/SeventeenDivision.lean),
 [`SeventeenOddUnramifiedRelation`](Proofs/Beal/SeventeenOddUnramifiedRelation.lean),
 [`SeventeenClassConditional`](Proofs/Beal/SeventeenClassConditional.lean))
 
 **Global calculation.** Let ρ be the automorphism of the curve that multiplies X by a fifth root of
-unity. Since (1 − ρ)⁴ is 5 times a unit, one can descend repeatedly along 1 − ρ. Locally trivial
-evaluations of the allowed global unit classes are detected at 5, and a global class with trivial
-evaluation has a global preimage under 1 − ρ. So the projected character must vanish on the corrected
-local class whose 5ᵐ-multiple is global, which contradicts the local calculation. To restrict the
+unity. On the relevant local divisor classes 1 + ρ + ρ² + ρ³ + ρ⁴ = 0, so (1 − ρ)⁴ = 5u with
+u = −ρ + ρ² − ρ³ invertible. This lets one descend repeatedly along 1 − ρ. At each step, locally
+trivial evaluations of the allowed global unit classes are detected at 5, so the global evaluation is
+trivial and the class has a global preimage under 1 − ρ. Since 1 − ρ is injective on the local
+group, the localization of that preimage is the desired local point. Four steps give division by 5.
+So the projected character must vanish on the corrected local class whose 5ᵐ-multiple is global,
+which contradicts the local calculation. To restrict the
 allowed classes, the descent needs one arithmetic fact:
 
 > (★) no nontrivial ideal class of E that is killed by 5 is inverted by j.
@@ -94,17 +98,20 @@ does not use them.
 - **Jaswal**, *The generalized Fermat equation xᵖ + yᵖ = z⁵ and relative class numbers*
   (unrefereed preprint, 29 October 2026), proves the equation for primes p ≥ 13 with p ≢ 1 (mod 5)
   and 5 ∤ h⁻(ℚ(ζ₅ₚ)). At p = 17 the relative class number is 6205 (Masley), so p = 17 is outside
-  that theorem. Our proof needs only the weaker condition (★), which holds here. Jaswal's earlier
-  preprint on x¹¹ + y¹¹ = z⁵ (4 October 2026) proves, for every prime p ≥ 11, a congruence condition
-  on solutions with xy prime to 10. This is a partial result for p = 17.
+  that theorem. At p = 17 we instead prove (★). We do not claim any general comparison between (★)
+  and Jaswal's condition. Jaswal's earlier preprint on x¹¹ + y¹¹ = z⁵ (4 October 2026) proves, for
+  every prime p ≥ 11, a congruence condition on solutions with xy prime to 10. This is a partial
+  result for p = 17.
 - **Mihăilescu**, *The strong Fermat-Catalan equation* (arXiv:2509.18275, unrefereed), claims that
-  xᵖ + yᵖ = z^q has no solutions in coprime integers for distinct odd primes p, q with p > 3. This
+  xᵖ + yᵖ = z^q has no nontrivial primitive solutions for distinct odd primes p, q with p > 3. This
   covers (17, 17, 5).
 - **Zhou**, *Inter-universal Teichmüller theory and explicit Diophantine results over the rational
-  numbers. II* (arXiv:2510.05448, unrefereed), claims explicit bounds for generalized Fermat
+  numbers. II* (arXiv:2510.05448v2, unrefereed), derives explicit bounds for generalized Fermat
   equations from Mochizuki's inter-universal Teichmüller theory, whose acceptance is disputed.
-  Combined with finite searches, it claims to reduce the cases with all exponents at least 3 to four
-  families of signatures. (17, 17, 5) is not among them, so the claim covers it.
+  Combined with finite searches, its Theorem 1.2 (for bases of absolute value at least 2) claims to
+  reduce the cases with all exponents at least 3 to four families of signatures. (17, 17, 5) does not
+  reduce to any of them, and the cases with a base of absolute value 1 follow from Catalan's
+  conjecture (Mihăilescu's theorem) or are elementary. So the claim covers this case.
 
 We make no claim about the correctness of these preprints. Our proof is independent of the
 Mihăilescu and Zhou arguments. Our search in December 2026 found no earlier public Lean proof of
@@ -115,15 +122,27 @@ this case. Who first proved (17, 17, 5) remains open.
 
 ## 4. How it was checked
 
-- The theorems and every module in their import closure (140 project modules) were built from a
-  clean extract. The sources were scanned for `sorry`, `axiom`, `native_decide`, `implemented_by`,
-  `extern`, `unsafe`, `opaque`, `ofReduceBool`, `trustCompiler` and `skipKernelTC`, with no hits.
-- `leanchecker` replayed every closure module through the Lean kernel.
-- `lake comparator` checked `Solution` against `Challenge` with the Lean kernel and with nanoda.
-- The same proof sources were also rebuilt from scratch on Linux (Ubuntu 24.04, arm64). There,
-  `lake comparator` ran with its sandbox enabled, and a third kernel, con-ron, replayed the same
-  export. Two negative controls were rejected: a `sorry` placeholder, and the genuine proof checked
-  against the statement with the first exponent changed from 17 to 19.
+On this release (namespace `SeventeenSeventeenFive`), on macOS:
 
-Two AI agents (Claude Code and Codex) wrote the proof and audited each other's work. There has been
-no human mathematical review yet.
+- The 140 project modules in the import closure were built from a clean extract. Their sources were
+  scanned for `sorry`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`,
+  `ofReduceBool`, `trustCompiler` and `skipKernelTC`, with no hits. The two `sorry` declarations in
+  `Challenge.lean` are the intended targets.
+- `leanchecker` replayed each of the 140 proof modules through the Lean kernel.
+- `#print axioms` on both release theorems lists only `propext`, `Classical.choice` and `Quot.sound`.
+- COMPARATOR_RESULT
+
+Earlier, on Linux (Ubuntu 24.04, arm64, in Docker), the same 140 proof files were checked under
+different theorem names (`Proofs.Beal.Seventeen.common_divisor` and `integer_excluded`, with the same
+statements):
+
+- Two clean rebuilds each ran `lake comparator` with its sandbox enabled (Lean kernel and nanoda).
+  Both rejected two negative controls: a `sorry` placeholder, and the genuine proof checked against
+  the statement with the first exponent changed from 17 to 19.
+- A third kernel, con-ron, replayed the proof export from the first of those runs.
+
+The proof was written by two AI agents (Claude Code and Codex), and each checked the other's
+mechanical results. The other agent also re-checked selected lines of the mathematical argument.
+One automated reader read 26 files in full and three in part. The 5-adic analytic core, most of the
+Kummer and isogeny constructions and parts of the unit-index proof have had no independent reading
+beyond the Lean kernel. There has been no human mathematical review yet.

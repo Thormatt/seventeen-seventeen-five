@@ -1,7 +1,8 @@
 # Reproducing the (17,17,5) theorem
 
 `SeventeenSeventeenFive.beal` states: if A, B, C are positive integers with A¹⁷ + B¹⁷ = C⁵, then
-gcd(A, B, C) > 1. `SeventeenSeventeenFive.no_primitive_solution` is the same result over the integers.
+gcd(A, B, C) > 1. The stronger signed theorem
+`SeventeenSeventeenFive.no_primitive_solution` rules out every nonzero primitive integer solution.
 
 From a clean checkout, with [elan](https://github.com/leanprover/elan), git, python3 and about 15 GB free
 (Mathlib about 7 GB):

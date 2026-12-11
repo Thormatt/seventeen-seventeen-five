@@ -37,9 +37,10 @@ sources:
     note: >-
       Unrefereed preprint (29 October 2026). Proves x^p + y^p = z^5 for
       primes p >= 13 with p ≢ 1 (mod 5) and 5 not dividing h^-(Q(zeta_5p)).
-      At p = 17, h^- = 6205 (Masley), so p = 17 is outside that theorem. This
-      formalization needs only the weaker condition stated above, which it
-      proves.
+      At p = 17, h^- = 6205 (Masley), so p = 17 is outside that theorem. At
+      p = 17 this formalization instead proves the class-group condition
+      stated above. No general comparison between the two conditions is
+      claimed.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The strong Fermat-Catalan Equation"
@@ -48,11 +49,11 @@ sources:
     id: "arXiv:2509.18275"
     type: "paper"
     location: "https://arxiv.org/abs/2509.18275"
-    relationship: "independently-proves"
+    relationship: "background"
     note: >-
       Unrefereed preprint (v1, 22 September 2025). Claims that x^p + y^p = z^q
-      has no coprime solutions for distinct odd primes p, q with p > 3, which
-      covers (17, 17, 5). Our proof is independent of its argument. We make
+      has no nontrivial primitive solutions for distinct odd primes p, q with
+      p > 3; (17, 17, 5) is a special case of that claim. Our proof is independent of its argument. We make
       no claim about its correctness.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -62,11 +63,14 @@ sources:
     id: "arXiv:2510.05448"
     type: "paper"
     location: "https://arxiv.org/abs/2510.05448"
-    relationship: "independently-proves"
+    relationship: "background"
     note: >-
-      Unrefereed preprint. Claims explicit bounds for generalized Fermat
-      equations from inter-universal Teichmüller theory which, with finite
-      searches, would cover this signature. Our proof is independent of its
+      Unrefereed preprint (v2). Derives explicit bounds for generalized Fermat
+      equations from inter-universal Teichmüller theory. With finite searches,
+      its Theorem 1.2 (bases of absolute value at least 2) claims a reduction
+      to four families of signatures that do not include (17, 17, 5); the
+      unit-base cases follow from Catalan or are elementary. (17, 17, 5) is a
+      special case of that claim. Our proof is independent of its
       argument. We make no claim about its correctness.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -99,14 +103,17 @@ automation:
         spend_usd: "not tracked"
         hardware: "local machine (Apple silicon), plus a Linux container rebuild"
       prompting_notes: >-
-        The author set the goals and approved each decision. The two agents coordinated
-        through a shared task board in the repository and reviewed each other's results.
+        The author directed the project, set its goals and approved publication. The two
+        agents coordinated through a shared task board in the repository and reviewed
+        each other's results.
   spend_usd: "not tracked"
   notes: >-
     The Lean proofs, certificates and numerical calculations were written by
-    AI agents (Claude Code and Codex) under the author's direction. Every
-    component was cross-checked by the other agent. Certificates are checked
-    by the Lean kernel, not trusted from the scripts that generated them.
+    AI agents (Claude Code and Codex) under the author's direction. Each agent
+    re-checked the other's mechanical results, and selected lines of the
+    mathematical argument were read independently (see review). Certificates
+    are checked by the Lean kernel, not trusted from the scripts that
+    generated them.
 
 fidelity:
   divergences: >-
@@ -118,12 +125,21 @@ review:
   reviewers:
     - "none"
   notes: >-
-    No human mathematical review yet. Two AI agents audited each other's
-    work. The 140-module closure was scanned for sorry, axioms and kernel
+    No human mathematical review yet. Mechanical coverage on this release
+    (macOS): the 140-module closure was scanned for sorry, axioms and kernel
     bypasses, built from a clean extract, and replayed module by module with
-    leanchecker. lake comparator (Lean kernel and nanoda) accepted Solution
-    against Challenge on macOS. On Linux, with the comparator sandbox
-    enabled, it accepted the same proof, and con-ron replayed the export.
+    leanchecker; #print axioms on both theorems gives only the standard three;
+    lake comparator (Lean kernel and nanoda, unsandboxed on macOS) checked
+    Solution against Challenge. Earlier, on Linux with the comparator sandbox,
+    the same 140 proof files under different theorem names passed lake
+    comparator in two clean rebuilds, each rejecting a sorry placeholder and a
+    changed-exponent statement, and con-ron replayed the first run's export.
+    Independent readings by the second agent covered the branch table, the
+    torsion correction, the (1 - rho)^4 = 5u identity, the 1361 rank
+    calculation and the action of j; an automated reader read 26 files in full
+    and three in part. The 5-adic analytic core, most Kummer and isogeny
+    constructions and parts of the unit-index proof have had no independent
+    reading beyond the Lean kernel.
 
 alignment:
   namespace: "SeventeenSeventeenFive"

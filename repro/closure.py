@@ -11,7 +11,7 @@ while stack:
     if not os.path.exists(path):
         sys.exit(f"missing source for {m}: {path}")
     seen.add(m)
-    for dep in re.findall(r"^(?:public |meta )*import\s+(\S+)", open(path, encoding="utf-8").read(), re.M):
+    for dep in re.findall(r"^(?:public |meta )*import\s+(?:all\s+)?(\S+)", open(path, encoding="utf-8").read(), re.M):
         if dep.startswith("Proofs."):
             stack.append(dep)
 print("\n".join(sorted(seen)))

@@ -3,8 +3,10 @@
 A Lean 4 / Mathlib proof of the following theorem.
 
 > If A, B, C are positive integers with A¹⁷ + B¹⁷ = C⁵, then A, B and C have a common divisor
-> greater than 1. Equivalently, a¹⁷ + b¹⁷ = c⁵ has no solution in integers with abc ≠ 0 and
-> gcd(a, b, c) = 1.
+> greater than 1.
+
+It also proves a stronger signed theorem, which rules out every nonzero primitive integer solution:
+a¹⁷ + b¹⁷ = c⁵ has no solution in integers with abc ≠ 0 and gcd(a, b, c) = 1, whatever the signs.
 
 The first form is the Beal conjecture as stated in Google DeepMind's
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BealConjecture.lean)

@@ -13,8 +13,8 @@ This is the statement a reader should audit. It uses only natural-number and int
 
 `beal` is the Beal conjecture as stated in Google DeepMind's formal-conjectures
 (`BealConjecture.bealConjecture`, file `FormalConjectures/Wikipedia/BealConjecture.lean`) with the
-exponents fixed to x = 17, y = 17, z = 5. `no_primitive_solution` is the same result over the
-integers with arbitrary signs.
+exponents fixed to x = 17, y = 17, z = 5. `no_primitive_solution` is the stronger signed theorem:
+it rules out every nonzero primitive integer solution, whatever the signs.
 -/
 
 /-- **Beal's conjecture for the exponents (17, 17, 5).** If A, B, C are positive integers with
