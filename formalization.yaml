@@ -131,7 +131,10 @@ review:
     leanchecker; #print axioms on both theorems gives only the standard three;
     lake comparator (Lean kernel and nanoda, unsandboxed on macOS) accepted
     Solution against Challenge at commit ff07980; reproduce.sh passed at
-    60d3380, which differs only in comments and documentation. Earlier, on Linux with the comparator sandbox,
+    60d3380. Between the two commits the 140 proof files, Solution and
+    StatementCheck are identical; the challenge edit changed only its
+    introductory comment, and the revised closure script selects the same
+    140 files. Earlier, on Linux with the comparator sandbox,
     the same 140 proof files under different theorem names passed lake
     comparator in two clean rebuilds, each rejecting a sorry placeholder and a
     changed-exponent statement, and con-ron replayed the first run's export.
