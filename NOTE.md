@@ -130,7 +130,9 @@ On this release (namespace `SeventeenSeventeenFive`), on macOS:
   `Challenge.lean` are the intended targets.
 - `leanchecker` replayed each of the 140 proof modules through the Lean kernel.
 - `#print axioms` on both release theorems lists only `propext`, `Classical.choice` and `Quot.sound`.
-- COMPARATOR_RESULT
+- `lake comparator` (Lean kernel and nanoda) accepted `Solution` against `Challenge` for both
+  theorems at release commit ff07980 (5 min 12 s; unsandboxed on macOS). `repro/reproduce.sh`
+  passed at the preceding commit 60d3380, which differs only in comments and documentation.
 
 Earlier, on Linux (Ubuntu 24.04, arm64, in Docker), the same 140 proof files were checked under
 different theorem names (`Proofs.Beal.Seventeen.common_divisor` and `integer_excluded`, with the same

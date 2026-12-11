@@ -35,7 +35,7 @@ mathematics, prior work and what is and is not claimed.
 ```sh
 lake exe cache get
 lake build                      # a few minutes on a recent laptop once Mathlib is cached
-lake comparator                 # Linux with bubblewrap; checks Challenge against Solution
+PATH="$(lean --print-prefix)/bin:$PATH" lake comparator   # Linux with bubblewrap; nanoda ships in the toolchain bin
 repro/reproduce.sh              # build, source scan, leanchecker replay, statement and axiom check
 ```
 

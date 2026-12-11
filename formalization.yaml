@@ -129,8 +129,9 @@ review:
     (macOS): the 140-module closure was scanned for sorry, axioms and kernel
     bypasses, built from a clean extract, and replayed module by module with
     leanchecker; #print axioms on both theorems gives only the standard three;
-    lake comparator (Lean kernel and nanoda, unsandboxed on macOS) checked
-    Solution against Challenge. Earlier, on Linux with the comparator sandbox,
+    lake comparator (Lean kernel and nanoda, unsandboxed on macOS) accepted
+    Solution against Challenge at commit ff07980; reproduce.sh passed at
+    60d3380, which differs only in comments and documentation. Earlier, on Linux with the comparator sandbox,
     the same 140 proof files under different theorem names passed lake
     comparator in two clean rebuilds, each rejecting a sorry placeholder and a
     changed-exponent statement, and con-ron replayed the first run's export.
