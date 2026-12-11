@@ -49,11 +49,13 @@ sources:
     id: "arXiv:2509.18275"
     type: "paper"
     location: "https://arxiv.org/abs/2509.18275"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       Unrefereed preprint (v1, 22 September 2025). Claims that x^p + y^p = z^q
       has no nontrivial primitive solutions for distinct odd primes p, q with
-      p > 3; (17, 17, 5) is a special case of that claim. Our proof is independent of its argument. We make
+      p > 3. (17, 17, 5) is a special case of that claim, and this
+      formalization proves that special case by an independent argument. We
+      make no claim about the preprint's correctness. Our proof is independent of its argument. We make
       no claim about its correctness.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -63,14 +65,16 @@ sources:
     id: "arXiv:2510.05448"
     type: "paper"
     location: "https://arxiv.org/abs/2510.05448"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       Unrefereed preprint (v2). Derives explicit bounds for generalized Fermat
       equations from inter-universal Teichmüller theory. With finite searches,
       its Theorem 1.2 (bases of absolute value at least 2) claims a reduction
       to four families of signatures that do not include (17, 17, 5); the
       unit-base cases follow from Catalan or are elementary. (17, 17, 5) is a
-      special case of that claim. Our proof is independent of its
+      special case of that claim, and this formalization proves that special
+      case by an independent argument. We make no claim about the preprint's
+      correctness. Our proof is independent of its
       argument. We make no claim about its correctness.
     license: "unknown"
     author_endorsement: "not-contacted"
